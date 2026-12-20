@@ -18,6 +18,67 @@ button.stat-filter:hover{border-color:#93c5fd;background:#f8fbff}
 button.stat-filter[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),var(--shadow);background:#f4f8ff}
 button.stat-filter:active{transform:translateY(1px)}
 .chart-drill{font:inherit;color:inherit;background:transparent;border:1px solid transparent;text-align:start;cursor:pointer;border-radius:8px;padding:4px}.chart-bars .chart-drill{width:100%}.chart-drill:hover,.chart-drill:focus-visible{border-color:#93c5fd;background:#f8fbff}
+/* Observer field report */
+.tour-page{max-width:880px;margin:auto;--tour-gradient:linear-gradient(110deg,#d67b00,#e95504);--tour-border:#d7e0eb}
+.tour-nav,.tour-head,.tour-nav h1,.tour-details h3,.tour-actions,.tour-head h2{display:flex;align-items:center;gap:10px}
+.tour-nav,.tour-head{justify-content:space-between}
+.tour-nav{margin-bottom:22px}
+.tour-nav h1{color:#b94a06;font-size:17px;font-weight:800}
+.tour-nav .btn{color:#374151;box-shadow:0 2px 4px #111e3206}
+.tour-nav .icon{width:18px;height:18px}
+.tour-nav .btn .icon{transform:rotate(180deg)}
+#report-form{border-radius:22px;overflow:hidden;background:white;box-shadow:0 9px 21px -6px #14223730,0 2px 5px #1422370d;border:1px solid #e7edf3}
+.tour-head{padding:26px 28px;color:white;background:var(--tour-gradient)}
+.tour-head h2{font-size:23px;line-height:1.45}
+.tour-head p{font-size:13px;line-height:1.55;margin-top:6px}
+.tour-author{font-size:12px;font-weight:700;line-height:1.5;background:#71320060;border:1px solid #ffffff29;border-radius:28px;text-align:center;max-width:38%;flex:none;padding:9px 16px;overflow-wrap:anywhere}
+.tour-body,.tour-details{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:26px}
+.tour-details{background:#f6f8fa;border:1px solid #e7edf3;border-radius:18px;gap:18px;padding:22px}
+.tour-details h3{color:#a53d06;font-size:16px;border-bottom:1px solid #e4e9ee;padding-bottom:9px}
+.tour-details .field{align-content:start}
+.tour-wide,.tour-details h3{grid-column:1/-1}
+.tour-page .field{gap:6px;grid-template-columns:minmax(0,1fr)}
+.tour-page .field label{display:flex;gap:6px;align-items:center;color:#202c40;font-size:15px;line-height:1.65}
+.tour-details .field label{font-size:14px;color:#35445a}
+.tour-page label .icon{width:16px;height:16px;color:#e27600}
+.tour-page label[for=r-cameraCount] .icon{color:var(--blue)}
+.tour-page label b{color:#d92335}
+.tour-page small{color:#65748b;font-size:12px;font-weight:500}
+.tour-page .field :is(input,select,textarea){border-color:var(--tour-border);border-radius:13px;box-shadow:0 1px 2px #0f172a0a;font-size:16px;padding:11px 13px;max-width:100%;min-height:49px;scroll-margin-top:110px}
+.tour-page .field select{font-weight:700;min-height:54px;cursor:pointer;text-overflow:ellipsis}
+.tour-page .field option{font-weight:500}
+.tour-page .field :is(input,select,textarea):focus{border-color:#ed9205;box-shadow:0 0 0 1px #ed9205}
+.tour-page .field textarea{min-height:82px}
+.tour-page #r-desc{min-height:172px}
+.tour-page .field input[type=file]{background:#f6f8fa;font-size:14px;cursor:pointer}
+.tour-page .field input[type=file]::file-selector-button{background:#cc6b00;color:white;cursor:pointer;border-radius:12px;padding:7px 14px;margin-inline-end:6px}
+#r-preview:empty{display:none}
+.tour-actions{align-items:stretch;gap:16px;margin-top:12px}
+.tour-actions .btn{font-size:16px;border:1px solid var(--tour-border);padding:16px 24px;color:#34445b}
+.tour-actions .btn[type=submit]{flex:1;background:var(--tour-gradient);border:0;color:white;font-size:18px;box-shadow:0 7px 13px -4px #d9770666}
+@media(min-width:980px){.tour-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}}
+@media(max-width:600px){
+  .tour-nav{margin-bottom:20px;gap:6px}
+  .tour-nav h1{font-size:14px;gap:6px}
+  .tour-nav .btn{max-width:42%;padding:10px 12px;font-size:13px;gap:5px}
+  .tour-head{padding:23px 18px}
+  .tour-head h2{font-size:20px;gap:6px}
+  .tour-head h2 .icon{width:16px}
+  .tour-head p{font-size:12px}
+  .tour-author{padding:8px 11px}
+  .tour-body{padding:22px clamp(14px,5.8vw,24px)}
+  .tour-details{padding:20px clamp(12px,5vw,20px);gap:15px}
+  .tour-details h3{font-size:14px;gap:7px}
+  .tour-details h3 .icon{width:17px}
+  .tour-details .field label{font-size:13px}
+  .tour-actions .btn{padding:15px 14px}
+}
+@media(max-width:355px){.tour-head{flex-wrap:wrap}.tour-author{max-width:100%}.tour-details{padding:14px 10px}.tour-actions{gap:8px}.tour-actions .btn[type=submit]{font-size:16px}}
+.tour-details,.tour-body,.tour-nav h1,.tour-head>div{min-width:0}
+.tour-page .field select{padding-inline-start:9px}
+.tour-report-tags .tag{overflow-wrap:anywhere;max-width:100%}
+.tour-record strong{white-space:pre-wrap}
+@media print{.tour-print td{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -172,8 +233,41 @@ const uid=prefix=>prefix+'-'+(globalThis.crypto?.randomUUID?.().slice(0,8)||Math
 const datePlus=days=>{const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)};
 const categories=['سلامة مهنية','أمن صناعي','حريق وإنذار','صيانة وتشغيل'];
 const severities=['منخفض','متوسط','حرج'];
-// PROVISIONAL report dropdowns: replace these lists with client's approved values.
-const REPORT_OPTIONS={type:['جولة تفقدية','تقرير واقعة أمنية','تقرير متابعة','تقرير حالة الموقع'],category:['أمن وحماية المنشآت','سلامة مهنية','حريق وإنذار','صيانة وتشغيل','أخرى'],shift:['صباحية','مسائية','ليلية'],severity:['منخفض','متوسط','حرج'],condition:['طبيعي','تحتاج متابعة','تتطلب تدخلاً عاجلاً']};
+const tourDays=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const tourDay=date=>date?tourDays[(new Date(date+'T12:00:00').getDay()+1)%7]:'';
+const tourPresence=['يوجد','لا يوجد'],tourQuality=['جيدة','غير جيدة'];
+const tourFields=[
+  {key:'date',label:'تاريخ التقرير',icon:'calendar',type:'date'},
+  {key:'day',label:'اليوم',icon:'calendar',options:tourDays},
+  {key:'time',label:'وقت الجولة',icon:'clock',type:'time'},
+  {key:'fence',label:'نوع السياج',icon:'shield',options:['سور خرساني','سياج أمني مطابق لمواصفات الهيئة','سياج أمني غير مطابق لمواصفات الهيئة','لا يوجد سياج']},
+  {key:'force',label:'عدد القوة الأمنية بالموقع',icon:'users',prompt:'عدد القوة',options:Array.from({length:8},(_,n)=>n+' '+(n<2?'فرد أمن':'أفراد أمن'))},
+  {key:'support',label:'القوات المساندة',icon:'users',optional:true,hint:'أدخل القوات المساندة (قابل للتعبئة)...'},
+  {key:'shift',label:'الوردية',icon:'calendar',prompt:'الوردية',options:['الوردية الأولى','الوردية الثانية','الوردية الثالثة']},
+  {key:'coverage',label:'التغطية الأمنية',icon:'shield',prompt:'التغطية الأمنية',options:['أمن صناعي','متعهد','لا يوجد']},
+  {key:'cameras',label:'وجود الكاميرات',icon:'video',prompt:'وجود الكاميرات',options:tourPresence,initial:'يوجد'},
+  {key:'cameraStatus',label:'حالة الكاميرات',icon:'video',prompt:'حالة الكاميرات',depends:'cameras',options:['تعمل','لا تعمل','تعمل بشكل جزئي']},
+  {key:'cameraCount',label:'عدد الكاميرات في الموقع',icon:'video',type:'number',depends:'cameras',hint:'أدخل عدد الكاميرات...'},
+  {key:'radio',label:'الجهاز اللاسلكي',icon:'radio',prompt:'توفر الجهاز اللاسلكي',options:['متوفر','غير متوفر']},
+  {key:'lighting',label:'الإضاءة الخارجية',icon:'sun',prompt:'توفر الإضاءة',options:tourPresence,initial:'يوجد'},
+  {key:'lightStatus',label:'حالة الإضاءة الخارجية',icon:'sun',options:tourQuality,depends:'lighting'},
+  {key:'cleanliness',label:'نظافة غرفة رجل الأمن',icon:'sparkle',prompt:'مستوى النظافة',options:tourQuality},
+  {key:'callSign',label:'رقم النداء',icon:'phone',optional:true,hint:'أدخل رقم النداء إن وُجد...'},
+  {key:'appearance',label:'المظهر العام',icon:'userCheck',options:['ملتزم','غير ملتزم']},
+  {key:'securityLevel',label:'المستوى الأمني للموقع',icon:'shield',optional:true,hint:'اكتب التقييم (مثال، ممتاز، مستقر، توجد ملاحظات...)'},
+  {key:'guards',label:'أسماء أفراد الأمن في الموقع',icon:'users',type:'textarea',optional:true,hint:'سجل أسماء أفراد الحراسة المتواجدين أثناء الجولة في هذا الموقع...'}
+];
+Object.assign(icons,{
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+  building:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 9H2v12h20V9h-4M10 7h4m-4 4h4m-4 10v-6h4v6"/>',
+  video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4"/>',
+  radio:'<circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4m8.4 0a6 6 0 0 0 0-8.4M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  sparkle:'<path d="m10 3 2.3 6.7L19 12l-6.7 2.3L10 21l-2.3-6.7L1 12l6.7-2.3ZM19 2v5m-2.5-2.5h5M20 17v5m-2.5-2.5h5"/>',
+  phone:'<path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-3 2A19 19 0 0 1 2 6q0-3 2-3ZM14 3a8 8 0 0 1 7 7m-7-3a4 4 0 0 1 3 3"/>',
+  userCheck:'<circle cx="8" cy="7" r="4"/><path d="M1 21v-1a7 6 0 0 1 14 0v1m0-10 2 2 5-5"/>',
+  save:'<path d="M4 3h12l5 5v13H3V3h1Zm3 0v6h9V3M7 21v-7h10v7"/>'
+});
 const seedTickets=tickets.map(t=>({...t,site:byStation(t.station),owner:'observer1',source:'observer',createdAt:null,closedAt:null}));
 const seedNotes=notes.map(n=>({...n,site:byStation(n.station),owner:'observer1',source:'observer',createdAt:null,closedAt:null}));
 const initial={tickets:seedTickets,notes:seedNotes,reports:[],visits:[],permitChecks:[],permits:[{id:'P-1001',identity:'DEMO-1001',kind:'أفراد',name:'زائر تجريبي',site:1,expires:datePlus(30),status:'ساري',details:'زيارة عمل معتمدة (بيانات عرض)'},{id:'C-2001',identity:'DEMO-2001',kind:'تصوير',name:'فريق تصوير تجريبي',site:1,expires:datePlus(30),status:'ساري',details:'تصوير في النطاق المصرح به فقط'},{id:'M-3001',identity:'DEMO-3001',kind:'مواد',name:'مورد تجريبي',site:1,expires:datePlus(30),status:'ساري',details:'توريد مواد صيانة'},{id:'P-1002',identity:'DEMO-1002',kind:'أفراد',name:'تصريح منتهي (تجريبي)',site:1,expires:datePlus(-3),status:'ساري',details:'مثال لاختبار الرفض'},{id:'P-1003',identity:'DEMO-1003',kind:'أفراد',name:'زائر موقع 2',site:2,expires:datePlus(30),status:'ساري',details:'مخصص لموقع آخر'}],escalations:[]};
@@ -248,21 +342,129 @@ function render(){const views={'observer-home':renderObserverHome,'report-new':r
 function cardLink(h,p,action,ico,gold=false,count=''){return `<button class="card-link ${gold?'gold':''}" onclick="go('${action}')"><span class="tile-icon">${icon(ico)}</span><div class="row"><h2>${esc(h)}</h2>${count!==''?tag(count,gold?'amber':'gray'):''}</div><p>${esc(p)}</p><div class="card-action"><span>${action==='report-new'?'بدء إعداد التقرير الميداني':action==='reports'?'استعراض سجل تقاريري':'فتح الشاشة'}</span>${icon('arrow')}</div></button>`}
 function renderObserverHome(){const n=visibleReports().length;return `<div class="hero"><div><div class="kicker">OBSERVER PORTAL</div><h1>مرحباً بك في بوابة مراقب الأمن</h1><p>يمكنك إعداد ورفع التقارير الميدانية الفورية لكافة المواقع، ومتابعة سجل تقاريرك وحالة معالجتها.</p></div><div class="hero-icon">${icon('shield')}</div></div><div class="stats">${stat('تقاريري',n,'','clipboard',"statNavigate('reports','report')")}${stat('تقارير قيد المتابعة',visibleReports().filter(r=>r.status!=='مغلق').length,'amber','clock',"statNavigate('reports','report','open')")}${stat('بلاغاتي',visibleTickets().length,'','alert',"statNavigate('tickets','ticket')")}${stat('ملاحظاتي',visibleNotes().length,'','note',"statNavigate('notes','note')")}</div><div class="grid three">${cardLink('إعداد التقارير','تحرير وإرسال تقرير أمني، تحديد موقع الواقعة (1–21)، اختيار البيانات وإرفاق الصور الموثقة.','report-new','alert',true,'رفع فوري')}${cardLink('سجل تقاريري','استعراض التقارير السابقة ومتابعة حالة المعالجة وردود وتوجيهات إدارة الأمن.','reports','clipboard',false,n+' تقارير')}${cardLink('رفع البلاغات والملاحظات','تسجيل بلاغ ميداني أو ملاحظة خفيفة مع الموقع والصورة والوصف.','observation','camera')}</div><div class="panel" style="margin-top:20px"><div class="between"><h3>متابعة الرصد الميداني</h3><div class="row">${btn('بلاغاتي','go(\'tickets\')','outline small','alert')}${btn('ملاحظاتي','go(\'notes\')','outline small','note')}</div></div><p class="muted">البلاغات والملاحظات مساران منفصلان عن التقارير، ويظهر كل سجل بحسب المستخدم الحالي.</p></div>`}
 // ---------------- Reports ----------------
-function renderReportForm(){return title('إعداد تقرير ميداني','اختيار بيانات التقرير، تحديد الموقع وإضافة وصف وتوثيق.',btn('سجل تقاريري',"go('reports')",'outline','clipboard'))+`<form class="panel stack" id="report-form" onsubmit="submitReport(event)" style="max-width:850px;margin:auto"><div class="notice warn">خيارات نموذج التقرير تجريبية وقابلة للاستبدال عند اعتماد القوائم النهائية من العميل.</div><div class="grid">${field('موقع الواقعة (1–21)','r-site',`<select id="r-site" required>${siteOptions()}</select>`)}${field('نوع التقرير','r-type',select('r-type',REPORT_OPTIONS.type))}${field('التصنيف','r-category',select('r-category',REPORT_OPTIONS.category))}${field('الوردية','r-shift',select('r-shift',REPORT_OPTIONS.shift))}${field('درجة الخطورة','r-severity',select('r-severity',REPORT_OPTIONS.severity))}${field('حالة الموقع','r-condition',select('r-condition',REPORT_OPTIONS.condition))}</div>${field('الملاحظات التفصيلية','r-desc','<textarea id="r-desc" required maxlength="2000" placeholder="صف الحالة أو الواقعة والإجراءات المتخذة..."></textarea>')}<div class="upload-box">${field('إرفاق الصور الموثقة (اختياري، حتى 3 صور)','r-images','<input id="r-images" type="file" accept="image/jpeg,image/png,image/webp,image/*" multiple onchange="previewFiles(this,\'r-preview\',3)">')}<div id="r-preview" class="grid three" style="margin-top:10px"></div></div><div class="row">${btn('التقاط الموقع GPS','getGPS(\'r-gps\')','outline','pin')}<span class="muted" id="r-gps">لم يتم التقاط إحداثيات الجهاز (اختياري)</span></div><button class="btn primary full" type="submit">${icon('clipboard')} حفظ وإرسال التقرير</button></form>`}
+function tourLabel(id,label,symbol,required=true){
+  return `<label for="r-${id}">${symbol?icon(symbol):''}${esc(label)}${required?'<b aria-hidden="true">*</b>':''}</label>`;
+}
+function tourControl(f,defaults){
+  const selected=defaults[f.key]??f.initial??'';
+  const attrs=`id="r-${f.key}" name="${f.key}" ${f.optional?'':'required'}`;
+  let control;
+  if(f.options){
+    const prompt=f.prompt?`<option value="">-- اختر ${esc(f.prompt)} --</option>`:'';
+    control=`<select ${attrs}>${prompt}${f.options.map(v=>`<option${v===selected?' selected':''}>${esc(v)}</option>`).join('')}</select>`;
+  }else if(f.type==='textarea'){
+    control=`<textarea ${attrs} rows="2" maxlength="1500" placeholder="${esc(f.hint)}"></textarea>`;
+  }else{
+    const extra=f.type==='number'?'min="1" step="1" inputmode="numeric"':f.type?'dir="ltr"':'maxlength="250"';
+    control=`<input ${attrs} type="${f.type||'text'}" ${extra} value="${esc(selected)}" placeholder="${esc(f.hint)}">`;
+  }
+  return `<div class="field ${f.type==='textarea'?'tour-wide':''}">${tourLabel(f.key,f.label+(f.key==='callSign'?' (اختياري)':''),f.icon,!f.optional)}${control}</div>`;
+}
+function syncTourFields(input){
+  if(input.name==='date')$('r-day').value=tourDay(input.value);
+  for(const f of tourFields){
+    if(f.depends!==input.name)continue;
+    const control=$('r-'+f.key);
+    control.disabled=input.value!=='يوجد';
+    control.closest('.field').hidden=control.disabled;
+  }
+}
+function renderReportForm(){
+  const current=new Date();
+  const local=new Date(current.getTime()-current.getTimezoneOffset()*60000).toISOString();
+  const date=local.slice(0,10),defaults={date,day:tourDay(date),time:local.slice(11,16)};
+  return `<div class="tour-page">
+    <div class="tour-nav">
+      ${btn('العودة للرئيسية',"go('observer-home')",'outline','arrow')}
+      <h1>${icon('alert')} إعداد ورفع تقرير ميداني جديد</h1>
+    </div>
+    <form id="report-form" onsubmit="submitReport(event)" onchange="syncTourFields(event.target)">
+      <header class="tour-head">
+        <div><h2>${icon('alert')} نموذج إعداد التقرير الأمني الميداني</h2>
+          <p>يُحفظ التقرير في سجلك ويظهر لإدارة الأمن والعمليات محليًا.</p>
+        </div>
+        <span class="tour-author">المراقب<br><bdi>${esc(session.name)}</bdi>${session.name!==session.owner?' (<bdi>'+esc(session.owner)+'</bdi>)':''}</span>
+      </header>
+      <div class="tour-body">
+        <div class="field">
+          ${tourLabel('site','الموقع المعني بالتقرير','pin')}
+          <select id="r-site" required aria-describedby="r-site-help">${sites.map(s=>`<option value="${s.id}">موقع ${s.id}</option>`).join('')}</select>
+          <small id="r-site-help">حدد الموقع بدقة حيث جرت الواقعة أو الجولة التفتيشية.</small>
+        </div>
+        <div class="field">
+          ${tourLabel('unit','وحدة الأعمال','building')}
+          <input id="r-unit" required maxlength="200" pattern=".*[^\\s].*" placeholder="أدخل وحدة الأعمال..." aria-describedby="r-unit-help">
+          <small id="r-unit-help">حدد وحدة الأعمال التابع لها الموقع أو القطاع المعني.</small>
+        </div>
+        <section class="tour-details" aria-labelledby="tour-title">
+          <h3 id="tour-title">${icon('clock')} بيانات وتفاصيل الجولة الميدانية</h3>
+          ${tourFields.map(f=>tourControl(f,defaults)).join('')}
+        </section>
+        <div class="field">
+          ${tourLabel('desc','الوصف والبيانات التفصيلية')}
+          <textarea id="r-desc" required maxlength="2000" placeholder="اكتب كافة التفاصيل المتعلقة بالجولة أو التقرير بدقة (الوقت، الملاحظات، الأشخاص، الإجراء الأولي المتخذ)..."></textarea>
+        </div>
+        <div class="field">
+          ${tourLabel('images','إرفاق صور توثيقية (اختياري)','camera',false)}
+          <input id="r-images" type="file" accept="image/*" multiple onchange="previewFiles(this,'r-preview',3)" aria-describedby="r-limit">
+          <small id="r-limit">حتى 3 صور، بحد أقصى 20 ميغابايت للصورة.</small>
+          <div id="r-preview" class="grid three"></div>
+        </div>
+        <div class="tour-actions">
+          <button type="submit" class="btn">${icon('save')} إرسال التقرير الميداني</button>
+          ${btn('إلغاء',"go('observer-home')",'')}
+        </div>
+      </div>
+    </form>
+  </div>`;
+}
 async function imageData(file){if(!file||!file.type.startsWith('image/'))throw Error('يرجى اختيار ملف صورة صالح.');if(file.size>20*1024*1024)throw Error('حجم الصورة يتجاوز 20 ميغابايت.');const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const max=1000,scale=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}finally{URL.revokeObjectURL(url)}}
 async function filesData(el,max){const f=Array.from(el.files||[]);if(f.length>max)throw Error('الحد الأقصى للصور: '+max);return Promise.all(f.map(imageData))}
 async function previewFiles(el,id,max){const token=viewSeq,target=$(id);try{const arr=await filesData(el,max);if(token===viewSeq&&target?.isConnected)target.innerHTML=arr.map((v,i)=>photo(v,'صورة '+(i+1))).join('')}catch(e){el.value='';if(target?.isConnected)target.innerHTML='';toast(e.message,true)}}
 function getGPS(id){const el=$(id),token=viewSeq;if(!navigator.geolocation){el.textContent='المتصفح لا يدعم تحديد الموقع.';return}el.textContent='جاري تحديد الموقع...';gpsData=null;navigator.geolocation.getCurrentPosition(p=>{if(token!==viewSeq||!el.isConnected)return;gpsData={lat:p.coords.latitude,lng:p.coords.longitude};el.textContent=`${gpsData.lat.toFixed(5)}, ${gpsData.lng.toFixed(5)} (GPS)`},()=>{if(token!==viewSeq||!el.isConnected)return;gpsData=null;el.textContent='تعذر تحديد موقع الجهاز؛ يمكنك المتابعة دون GPS.'},{enableHighAccuracy:true,timeout:10000,maximumAge:0})}
 function value(id){return $(id)?.value.trim()||''}
 function submitting(form,on){const b=form.querySelector('button[type=submit]');if(b)b.disabled=on}
-async function submitReport(e){e.preventDefault();if(!requireRole('observer'))return;const f=e.target,token=viewSeq,owner=session.owner,name=session.name;const data={id:uid('RPT'),site:Number(value('r-site')),type:value('r-type'),category:value('r-category'),shift:value('r-shift'),severity:value('r-severity'),condition:value('r-condition'),desc:value('r-desc'),gps:gpsData,owner,reporter:name,status:'جديد',createdAt:now(),replies:[],images:[]};if(!data.desc||!sites.some(s=>s.id===data.site)){toast('أكمل بيانات التقرير.',true);return}submitting(f,true);try{data.images=await filesData($('r-images'),3);if(token!==viewSeq||!roleIs('observer')||session.owner!==owner)return;db.reports.unshift(data);go('reports');saved('تم حفظ التقرير وإرساله في النموذج المحلي: '+data.id)}catch(err){toast(err.message,true)}finally{submitting(f,false)}}
+async function submitReport(e){
+  e.preventDefault();
+  if(!requireRole('observer'))return;
+  const form=e.target,token=viewSeq,owner=session.owner;
+  if(form.querySelector('[type=submit]').disabled||!form.reportValidity())return;
+  const unit=value('r-unit'),desc=value('r-desc'),site=Number(value('r-site'));
+  if(!unit||!desc||!sites.some(s=>s.id===site)){
+    toast('أكمل بيانات التقرير.',true);
+    $(!unit?'r-unit':!desc?'r-desc':'r-site').focus();
+    return;
+  }
+  const tour={};
+  for(const f of tourFields){
+    const input=form.elements.namedItem(f.key);
+    if(!input.disabled)tour[f.key]=input.value.trim();
+  }
+  const data={id:uid('RPT'),site,unit,tour,type:'تقرير أمني ميداني',shift:tour.shift,desc,
+    owner,reporter:session.name,status:'جديد',createdAt:now(),replies:[],images:[]};
+  submitting(form,true);
+  try{
+    data.images=await filesData($('r-images'),3);
+    if(token!==viewSeq||!roleIs('observer')||session.owner!==owner)return;
+    db.reports.unshift(data);
+    filterState.reportQ=filterState.reportSite=filterState.reportStatus='';
+    go('reports');
+    saved('تم حفظ التقرير الميداني في النموذج المحلي '+data.id);
+  }catch(err){toast(err.message,true)}
+  finally{submitting(form,false)}
+}
+// The same ordered fields are used in the detail view and printout.
+function tourRows(r){
+  return [['المراقب',r.reporter],['الموقع',siteLabel(r.site)],['وحدة الأعمال',r.unit],
+    ...tourFields.filter(f=>!f.depends||r.tour[f.depends]==='يوجد').map(f=>[f.label,r.tour[f.key]||'—'])];
+}
 function reportStatus(s){return tag(s,s==='مغلق'?'green':s==='قيد المراجعة'?'amber':'gray')}
 function severityTag(s){return tag(s,s==='حرج'?'red':s==='متوسط'?'amber':'green')}
-function renderReports(){const own=roleIs('observer'),list=visibleReports(),st=filterState.reportStatus||'',q=filterState.reportQ||'',site=filterState.reportSite||'';const filtered=list.filter(r=>reportMatches(r,st)&&(!site||r.site===Number(site))&&(!q||[r.id,r.reporter,r.desc,r.type,siteLabel(r.site)].some(x=>String(x).toLowerCase().includes(q.toLowerCase()))));return title(own?'سجل تقاريري':'التقارير الميدانية',own?'اطلع على تقاريرك السابقة وحالة المعالجة والتوجيهات.':'استعرض تقارير المراقبين وراجعها وأضف التوجيهات.',own?btn('إعداد تقرير جديد',"go('report-new')",'primary','plus'):'')+`<div class="stats">${stat('إجمالي التقارير',list.length,'','clipboard',"selectReportStat('','إجمالي التقارير')",!st)}${stat('جديدة',list.filter(r=>r.status==='جديد').length,'','chart',"selectReportStat('جديد','جديدة')",st==='جديد')}${stat('قيد المراجعة',list.filter(r=>r.status==='قيد المراجعة').length,'amber','chart',"selectReportStat('قيد المراجعة','قيد المراجعة')",st==='قيد المراجعة')}${stat('مغلقة',list.filter(r=>r.status==='مغلق').length,'green','chart',"selectReportStat('مغلق','مغلقة')",st==='مغلق')}</div><div class="panel" style="margin-bottom:16px"><form class="grid three" onsubmit="applyReportFilter(event)">${field('بحث','report-q',`<input id="report-q" value="${esc(q)}" placeholder="رقم التقرير أو الموقع أو الوصف">`)}${field('حالة التقرير','report-status',`<select id="report-status"><option value="">كل الحالات</option><option value="open" ${st==='open'?'selected':''}>قيد المتابعة (غير مغلقة)</option>${['جديد','قيد المراجعة','مغلق'].map(v=>`<option ${st===v?'selected':''}>${v}</option>`).join('')}</select>`)}${field('الموقع','report-site',`<select id="report-site">${siteOptions(site,true)}</select>`)}<div class="row"><button class="btn dark" type="submit">${icon('search')} بحث وتصفية</button>${btn('مسح','clearReportFilter()','outline')}</div></form></div>${filtered.length?`<div class="grid three">${filtered.map(r=>`<article class="panel data-card"><div class="between"><b class="mono">${esc(r.id)}</b>${reportStatus(r.status)}</div><h3>${esc(r.type)}</h3><div class="row">${severityTag(r.severity)}${tag(r.category)}</div><p class="muted">${icon('pin')} ${esc(siteLabel(r.site))}</p><div class="description">${esc(r.desc)}</div><p class="muted">${esc(r.reporter)} · ${esc(fmt(r.createdAt))}</p><div class="actions">${btn('عرض التقرير',`openReport(${idArg(r.id)})`,'outline','file')}</div></article>`).join('')}</div>`:empty('لا توجد تقارير',own?'ابدأ بإعداد تقرير ميداني جديد أو غيّر عوامل التصفية.':'ستظهر التقارير هنا عند إرسالها من بوابة المراقب.')}`}
+function renderReports(){const own=roleIs('observer'),list=visibleReports(),st=filterState.reportStatus||'',q=filterState.reportQ||'',site=filterState.reportSite||'';const filtered=list.filter(r=>reportMatches(r,st)&&(!site||r.site===Number(site))&&(!q||[r.id,r.reporter,r.desc,r.type,r.unit||'',siteLabel(r.site)].some(x=>String(x).toLowerCase().includes(q.toLowerCase()))));return title(own?'سجل تقاريري':'التقارير الميدانية',own?'اطلع على تقاريرك السابقة وحالة المعالجة والتوجيهات.':'استعرض تقارير المراقبين وراجعها وأضف التوجيهات.',own?btn('إعداد تقرير جديد',"go('report-new')",'primary','plus'):'')+`<div class="stats">${stat('إجمالي التقارير',list.length,'','clipboard',"selectReportStat('','إجمالي التقارير')",!st)}${stat('جديدة',list.filter(r=>r.status==='جديد').length,'','chart',"selectReportStat('جديد','جديدة')",st==='جديد')}${stat('قيد المراجعة',list.filter(r=>r.status==='قيد المراجعة').length,'amber','chart',"selectReportStat('قيد المراجعة','قيد المراجعة')",st==='قيد المراجعة')}${stat('مغلقة',list.filter(r=>r.status==='مغلق').length,'green','chart',"selectReportStat('مغلق','مغلقة')",st==='مغلق')}</div><div class="panel" style="margin-bottom:16px"><form class="grid three" onsubmit="applyReportFilter(event)">${field('بحث','report-q',`<input id="report-q" value="${esc(q)}" placeholder="رقم التقرير أو الموقع أو الوصف">`)}${field('حالة التقرير','report-status',`<select id="report-status"><option value="">كل الحالات</option><option value="open" ${st==='open'?'selected':''}>قيد المتابعة (غير مغلقة)</option>${['جديد','قيد المراجعة','مغلق'].map(v=>`<option ${st===v?'selected':''}>${v}</option>`).join('')}</select>`)}${field('الموقع','report-site',`<select id="report-site">${siteOptions(site,true)}</select>`)}<div class="row"><button class="btn dark" type="submit">${icon('search')} بحث وتصفية</button>${btn('مسح','clearReportFilter()','outline')}</div></form></div>${filtered.length?`<div class="grid three">${filtered.map(r=>`<article class="panel data-card"><div class="between"><b class="mono">${esc(r.id)}</b>${reportStatus(r.status)}</div><h3>${esc(r.type)}</h3><div class="row${r.tour?' tour-report-tags':''}">${r.tour?tag(r.tour.shift,'amber')+tag(r.unit):severityTag(r.severity)+tag(r.category)}</div><p class="muted">${icon('pin')} ${esc(siteLabel(r.site))}</p><div class="description">${esc(r.desc)}</div><p class="muted">${esc(r.reporter)} · ${esc(fmt(r.createdAt))}</p><div class="actions">${btn('عرض التقرير',`openReport(${idArg(r.id)})`,'outline','file')}</div></article>`).join('')}</div>`:empty('لا توجد تقارير',own?'ابدأ بإعداد تقرير ميداني جديد أو غيّر عوامل التصفية.':'ستظهر التقارير هنا عند إرسالها من بوابة المراقب.')}`}
 function applyReportFilter(e){e.preventDefault();filterState.reportQ=value('report-q');filterState.reportStatus=value('report-status');filterState.reportSite=value('report-site');rerender()}
 function clearReportFilter(){filterState.reportQ=filterState.reportStatus=filterState.reportSite='';rerender()}
 function meta(label,v){return `<div><small>${esc(label)}</small><strong>${esc(v??'—')}</strong></div>`}
-function openReport(id){if(!can('reports'))return;const r=visibleReports().find(x=>x.id===id);if(!r)return;const staff=roleIs('admin','operations');openDialog('تفاصيل التقرير '+r.id,fmt(r.createdAt),`<div class="stack"><div class="row">${reportStatus(r.status)}${severityTag(r.severity)}</div><div class="report-meta">${meta('المراقب',r.reporter)}${meta('الموقع',siteLabel(r.site))}${meta('نوع التقرير',r.type)}${meta('التصنيف',r.category)}${meta('الوردية',r.shift)}${meta('حالة الموقع',r.condition)}${meta('GPS',r.gps?`${r.gps.lat.toFixed(5)}, ${r.gps.lng.toFixed(5)}`:'لم يتم التقاطه')}</div><div><h3>الملاحظات التفصيلية</h3><p class="description" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.desc)}</p></div><div class="grid">${r.images.length?r.images.map((s,i)=>photo(s,'مرفق '+(i+1))).join(''):empty('لا توجد صور مرفقة','','camera')}</div><div><h3>ردود وتوجيهات الإدارة والعمليات</h3>${r.replies.length?r.replies.map(x=>`<div class="list-row"><div><strong>${esc(x.by)} · ${esc(x.role)}</strong><p style="white-space:pre-wrap">${esc(x.text)}</p><small>${esc(fmt(x.at))}</small></div></div>`).join(''): '<p class="muted">لا توجد توجيهات بعد.</p>'}</div>${staff?`<form class="stack" onsubmit="reviewReport(event,${idArg(id)})"><div class="line"></div>${field('تحديث حالة التقرير','review-status',`<select id="review-status">${['جديد','قيد المراجعة','مغلق'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select>`)}${field('رد / توجيه (اختياري)','review-reply','<textarea id="review-reply" maxlength="1500" placeholder="أضف توجيهاً للمراقب..."></textarea>')}<button class="btn primary full" type="submit">حفظ المراجعة</button></form>`:''}<button class="btn outline full" onclick="printReport(${idArg(id)})">${icon('printer')} طباعة التقرير / PDF</button></div>`)}
+function openReport(id){if(!can('reports'))return;const r=visibleReports().find(x=>x.id===id);if(!r)return;const staff=roleIs('admin','operations');openDialog('تفاصيل التقرير '+r.id,fmt(r.createdAt),`<div class="stack"><div class="row">${reportStatus(r.status)}${r.tour?'':severityTag(r.severity)}</div><div class="report-meta${r.tour?' tour-record':''}">${r.tour?tourRows(r).map(([key,val])=>meta(key,val)).join(''):`${meta('المراقب',r.reporter)}${meta('الموقع',siteLabel(r.site))}${meta('نوع التقرير',r.type)}${meta('التصنيف',r.category)}${meta('الوردية',r.shift)}${meta('حالة الموقع',r.condition)}${meta('GPS',r.gps?`${r.gps.lat.toFixed(5)}, ${r.gps.lng.toFixed(5)}`:'لم يتم التقاطه')}`}</div><div><h3>${r.tour?'الوصف والبيانات التفصيلية':'الملاحظات التفصيلية'}</h3><p class="description" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.desc)}</p></div><div class="grid">${r.images.length?r.images.map((s,i)=>photo(s,'مرفق '+(i+1))).join(''):empty('لا توجد صور مرفقة','','camera')}</div><div><h3>ردود وتوجيهات الإدارة والعمليات</h3>${r.replies.length?r.replies.map(x=>`<div class="list-row"><div><strong>${esc(x.by)} · ${esc(x.role)}</strong><p style="white-space:pre-wrap">${esc(x.text)}</p><small>${esc(fmt(x.at))}</small></div></div>`).join(''): '<p class="muted">لا توجد توجيهات بعد.</p>'}</div>${staff?`<form class="stack" onsubmit="reviewReport(event,${idArg(id)})"><div class="line"></div>${field('تحديث حالة التقرير','review-status',`<select id="review-status">${['جديد','قيد المراجعة','مغلق'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select>`)}${field('رد / توجيه (اختياري)','review-reply','<textarea id="review-reply" maxlength="1500" placeholder="أضف توجيهاً للمراقب..."></textarea>')}<button class="btn primary full" type="submit">حفظ المراجعة</button></form>`:''}<button class="btn outline full" onclick="printReport(${idArg(id)})">${icon('printer')} طباعة التقرير / PDF</button></div>`)}
 function reviewReport(e,id){e.preventDefault();if(!requireRole('admin','operations'))return;const r=db.reports.find(x=>x.id===id);if(!r)return;const st=value('review-status'),reply=value('review-reply');if(!['جديد','قيد المراجعة','مغلق'].includes(st))return;r.status=st;r.updatedAt=now();if(reply)r.replies.push({by:session.name,role:roles[session.role].label,text:reply,at:now()});closeDialog();rerender();saved('تم حفظ حالة التقرير والتوجيهات')}
 // ---------------- Field incidents and notes ----------------
 function renderObservation(){const guard=roleIs('guard');return title(guard?'البلاغات الميدانية':'رفع البلاغات والملاحظات','وثّق الحالة الميدانية وأرسلها إلى مركز العمليات في النموذج المحلي.',btn(guard?'بلاغاتي':'سجل البلاغات',"go('tickets')",'outline','clipboard'))+`<form class="panel stack" onsubmit="submitIncident(event)" style="max-width:850px;margin:auto"><div class="notice">${guard?'سيتم تسجيل البلاغ على موقع الحراسة المحدد عند الدخول.':'البلاغات تتطلب تصنيفاً وخطورة؛ الملاحظات الخفيفة تسجل مباشرة حتى التسديد.'}</div>${!guard?`<div class="field"><span class="label">نوع الرصد الميداني</span><div class="choice"><label><input type="radio" name="obs-kind" value="ticket" checked onchange="toggleObs()"><span>${icon('alert')} بلاغ ميداني</span></label><label><input type="radio" name="obs-kind" value="note" onchange="toggleObs()"><span>${icon('note')} ملاحظة خفيفة</span></label></div></div>`:''}${field('الموقع','o-site',`<select id="o-site" required ${guard?'disabled':''}>${siteOptions(guard?session.site:'')}</select>`)}<div id="obs-meta" class="grid">${field('تصنيف البلاغ','o-cat',select('o-cat',categories))}${field('درجة الخطورة','o-sev',select('o-sev',severities))}</div>${field('وصف الرصد','o-desc','<textarea required id="o-desc" maxlength="2000" placeholder="اكتب تفاصيل الحالة الميدانية..."></textarea>')}<div class="upload-box">${field('التقاط صورة الرصد بالكاميرا (اختياري)','o-img','<input type="file" id="o-img" accept="image/*" capture="environment" onchange="previewFiles(this,\'o-preview\',1)">')}<div id="o-preview" style="margin-top:10px"></div></div><div class="row">${btn('التقاط موقعي GPS',"getGPS('o-gps')",'outline','pin')}<span class="muted" id="o-gps">لم يتم التقاط إحداثيات الجهاز</span></div><button class="btn primary full" type="submit" id="obs-submit">${icon('alert')} إرسال البلاغ إلى مركز العمليات</button></form>`}
@@ -324,7 +526,7 @@ function renderDashboard(){const t=db.tickets,n=db.notes,r=db.reports,v=db.visit
 function printTable(headers,rows){return `<table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}">لا توجد سجلات</td></tr>`}</tbody></table>`}
 function printHeader(name){return `<div style="border-bottom:3px solid #1d4ed8;padding-bottom:12px;margin-bottom:12px"><h1>المملكة العربية السعودية — إدارة الأمن الصناعي</h1><h2>منظومة «رصد» الرقمية | ${esc(name)}</h2><p>تاريخ الإصدار: ${esc(fmt(now()))} • نموذج تجريبي محلي</p></div>`}
 function printDashboard(){if(!requireRole('admin'))return;$('print').innerHTML=printHeader('تقرير المتابعة الشامل')+'<h2>أولاً: البلاغات الميدانية</h2>'+printTable(['الرقم','الموقع','التصنيف','الخطورة','الحالة','الوصف والإجراء'],db.tickets.map(t=>[t.id,siteLabel(t.site),t.category,t.severity,t.status,t.desc+(t.resolutionNote?' — '+t.resolutionNote:'')]))+'<h2>ثانياً: الملاحظات الميدانية</h2>'+printTable(['الرقم','الموقع','الحالة','الوصف والإجراء'],db.notes.map(n=>[n.id,siteLabel(n.site),n.status,n.desc+(n.resolutionNote?' — '+n.resolutionNote:'')]))+'<h2>ثالثاً: التقارير الميدانية</h2>'+printTable(['الرقم','المراقب','الموقع','النوع','الحالة','التاريخ'],db.reports.map(r=>[r.id,r.reporter,siteLabel(r.site),r.type,r.status,fmt(r.createdAt)]))+'<h2>رابعاً: حركة الزوار</h2>'+printTable(['الموقع','النوع','وقت الدخول','وقت المغادرة'],db.visits.map(v=>[siteLabel(v.site),v.kind,fmt(v.inAt),fmt(v.outAt)]))+'<p style="margin-top:20px">من رصد الملاحظة إلى منع تكرارها.</p>';window.print()}
-function printReport(id){if(!can('reports'))return;const r=visibleReports().find(x=>x.id===id);if(!r)return;$('print').innerHTML=printHeader('تقرير ميداني '+id)+printTable(['البيان','القيمة'],[['المراقب',r.reporter],['الموقع',siteLabel(r.site)],['نوع التقرير',r.type],['التصنيف',r.category],['الوردية',r.shift],['الخطورة',r.severity],['حالة الموقع',r.condition],['حالة التقرير',r.status],['التاريخ',fmt(r.createdAt)],['الوصف',r.desc]])+'<h2>التوثيق البصري</h2>'+r.images.map((im,i)=>photo(im,'مرفق '+(i+1))).join('')+'<h2>التوجيهات والردود</h2>'+printTable(['الجهة','التوجيه','الوقت'],r.replies.map(x=>[x.by+' / '+x.role,x.text,fmt(x.at)]));window.print()}
+function printReport(id){if(!can('reports'))return;const r=visibleReports().find(x=>x.id===id);if(!r)return;$('print').innerHTML=printHeader('تقرير ميداني '+id)+(r.tour?'<div class="tour-print">':'')+printTable(['البيان','القيمة'],r.tour?[...tourRows(r),['حالة التقرير',r.status],['وقت الإرسال',fmt(r.createdAt)],['الوصف والبيانات التفصيلية',r.desc]]:[['المراقب',r.reporter],['الموقع',siteLabel(r.site)],['نوع التقرير',r.type],['التصنيف',r.category],['الوردية',r.shift],['الخطورة',r.severity],['حالة الموقع',r.condition],['حالة التقرير',r.status],['التاريخ',fmt(r.createdAt)],['الوصف',r.desc]])+(r.tour?'</div>':'')+'<h2>التوثيق البصري</h2>'+r.images.map((im,i)=>photo(im,'مرفق '+(i+1))).join('')+'<h2>التوجيهات والردود</h2>'+printTable(['الجهة','التوجيه','الوقت'],r.replies.map(x=>[x.by+' / '+x.role,x.text,fmt(x.at)]));window.print()}
 // ---------------- Local user administration ----------------
 function renderUsers(){const f=filterState.userStatus||'',role=filterState.userRole||'',users=db.users.filter(u=>(!f||(f==='enabled'?u.enabled:!u.enabled))&&(!role||u.role===role));return title('إدارة المستخدمين والصلاحيات','إنشاء الحسابات وتوزيع الأدوار الخمسة وتحديد مواقع الحراسة.',btn('إضافة مستخدم',"userForm()",'primary','userplus'))+`<div class="notice warn" style="margin-bottom:16px">حسابات تجريبية محفوظة في هذا المتصفح فقط. لا تستخدم كلمات مرور حقيقية أو بيانات شخصية فعلية.</div><div class="stats">${stat('إجمالي الحسابات',db.users.length,'','chart',"selectUserStat('','إجمالي الحسابات')",!f&&!role)}${stat('حسابات نشطة',db.users.filter(u=>u.enabled).length,'green','chart',"selectUserStat('enabled','حسابات نشطة')",f==='enabled')}${stat('حسابات معطلة',db.users.filter(u=>!u.enabled).length,'','chart',"selectUserStat('disabled','حسابات معطلة')",f==='disabled')}${stat('الأدوار',Object.keys(roles).length,'','users','showUserRoles()',!!role)}</div>${role?`<div class="notice" style="margin-bottom:12px">الدور: ${esc(roles[role].label)} ${btn('عرض الكل',"selectUserStat('','إجمالي الحسابات')",'outline small')}</div>`:''}<div class="panel">${!users.length?empty('لا توجد حسابات مطابقة'):''}<div class="table-wrap"><table><thead><tr><th>اسم المستخدم</th><th>الاسم الظاهر</th><th>الدور</th><th>موقع الحراسة</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>${users.map(u=>`<tr><td class="mono">${esc(u.username)}</td><td>${esc(u.name)}</td><td>${esc(roles[u.role]?.label)}</td><td>${u.role==='guard'?esc(u.site?siteLabel(u.site):'جميع المواقع'):'—'}</td><td>${tag(u.enabled?'نشط':'معطل',u.enabled?'green':'red')}</td><td>${btn('تعديل',`userForm(${idArg(u.username)})`,'outline small','settings')}</td></tr>`).join('')}</tbody></table></div></div>`}
 function userForm(id=''){if(!requireRole('admin'))return;const u=db.users.find(x=>x.username===id);openDialog(u?'تعديل حساب المستخدم':'إنشاء حساب جديد','توزيع صلاحيات النظام التجريبي',`<form class="stack" onsubmit="saveUser(event,${idArg(id)})">${field('اسم المستخدم','u-user',`<input id="u-user" required pattern="[A-Za-z0-9_.-]{3,40}" maxlength="40" value="${esc(u?.username||'')}" ${u?'readonly':''} placeholder="user01">`)}${field('الاسم الظاهر','u-name',`<input id="u-name" required maxlength="80" value="${esc(u?.name||'')}">`)}${field('الصلاحية الوظيفية','u-role',`<select id="u-role" required onchange="toggleUserSite()">${Object.entries(roles).map(([k,r])=>`<option value="${k}" ${u?.role===k?'selected':''}>${esc(r.label)}</option>`).join('')}</select>`)}<div id="u-site-wrap">${field('موقع الحراسة المخصص','u-site',`<select id="u-site">${siteOptions(u?.site||'',true)}</select>`)}</div>${field(u?'كلمة مرور جديدة (اتركها فارغة للإبقاء عليها)':'كلمة المرور التجريبية','u-password',`<input id="u-password" type="password" minlength="6" maxlength="80" ${u?'':'required'} autocomplete="new-password">`)}<label class="row"><input id="u-enabled" type="checkbox" ${u?.enabled===false?'':'checked'}> الحساب نشط</label><button type="submit" class="btn primary full">${icon('check')} حفظ الحساب والصلاحيات</button></form>`);toggleUserSite()}
